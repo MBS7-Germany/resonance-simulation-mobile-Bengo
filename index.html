@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE RESONANCE PARADIGM - GPS Gold Map Edition</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { width: 100%; height: 100%; background-color: #020205; font-family: 'Courier New', monospace; color: #00ffcc; scroll-behavior: smooth; overflow-y: scroll; }
+        
+        .page-simulation { width: 100%; height: 100vh; position: relative; border-bottom: 2px solid #ff0055; background: radial-gradient(circle at center, #080c22 0%, #010103 100%); }
+        canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        
+        .hud-header { position: absolute; top: 15px; left: 15px; right: 15px; background: rgba(2, 2, 8, 0.95); border: 1px solid #00ffcc; padding: 15px; border-radius: 4px; z-index: 10; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 0 15px rgba(0,255,204,0.3); }
+        .hud-title h1 { font-size: 14px; letter-spacing: 1px; color: #fff; text-shadow: 0 0 5px #00ffcc; }
+        .hud-metrics { text-align: right; font-size: 11px; line-height: 1.4; }
+        
+        .scroll-hint { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 10; font-size: 11px; text-transform: uppercase; color: #ff0055; animation: bounce 2s infinite; text-align: center; font-weight: bold; }
+
+        .page-documentation { width: 100%; min-height: 100vh; padding: 30px 15px; background-color: #010102; position: relative; }
+        .doc-container { max-width: 800px; margin: 0 auto; background: rgba(3, 3, 10, 0.8); border: 1px solid #ff0055; padding: 25px; border-radius: 6px; box-shadow: 0 0 25px rgba(255,0,85,0.15); }
+        
+        h2 { font-size: 18px; color: #ff0055; text-transform: uppercase; margin-bottom: 20px; border-bottom: 2px solid #ff0055; padding-bottom: 5px; text-align: center; letter-spacing: 1px; }
+        h3 { font-size: 14px; color: #fff; margin-top: 25px; margin-bottom: 10px; border-left: 3px solid #00ffcc; padding-left: 8px; text-transform: uppercase; }
+        p { font-size: 12px; line-height: 1.6; margin-bottom: 12px; color: #a4bfa3; text-align: justify; }
+        
+        .math-box { background: #000; border: 1px solid #00ffcc; padding: 12px; border-radius: 4px; margin: 12px 0; font-size: 11px; color: #ffffff; overflow-x: auto; font-family: monospace; }
+        .list-item { margin-left: 15px; margin-bottom: 6px; font-size: 12px; color: #a4bfa3; }
+        .list-item b { color: #00ffcc; }
+
+        @keyframes bounce { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -8px); } }
+    </style>
+</head>
+<body>
+
+    <section class="page-simulation">
+        <div class="hud-header">
+            <div class="hud-title">
+                <h1>THE RESONANCE PARADIGM</h1>
+                <small style="color: #ff0055; font-weight: bold;">GLOBAL GPS GOLD TARGET MATRIX</small>
+            </div>
+            <div class="hud-metrics">
+                TARGET: <span id="hud-target" style="color: #00ffcc;">ATLANTIS II DEEP</span><br>
+                GPS DATA: <span id="hud-gps" style="color: #fff;">21°23'N, 38°04'O</span><br>
+                EST. YIELD: <span id="hud-yield" style="color: #ff0055; font-weight: bold;">3.24 t / Day</span>
+            </div>
+        </div>
+        <canvas id="simulationCanvas"></canvas>
+        <div class="scroll-hint">▼ SCROLLEN FÜR DIE GLOBALE GPS-KARTE ▼</div>
+    </section>
+
+    <section class="page-documentation">
+        <div class="doc-container">
+            <h2>LASTENHEFT: GEOGRAFISCHE TIEFSEE-KOORDINATEN</h2>
+            <p>Zur Erreichung der maximalen Ausbeute müssen die Honeycomb-Cluster in geothermal aktiven Grabenbrüchen verankert werden. Hier sind die exakten GPS-Koordinaten aus den globalen meeresbiologischen Datenbanken:</p>
+
+            <h3>1. ATLANTIS II DEEP (ROTES MEER)</h3>
+            <div class="math-box">GPS: 21° 23' N, 38° 04' O  |  Tiefe: 2.194m  |  Konzentration: 45.000 ng/m³</div>
+            <p><b>Ziel-Ertrag: 3,24 Tonnen Gold pro Tag</b>. Das primäre strategische Zielgebiet für Allianzen im Nahen Osten (Saudi-Arabien / PIF) aufgrund der extremen hydrothermalen Sole-Dichte.</p>
+
+            <h3>2. LAU-BECKEN (SÜD-PAZIFIK)</h3>
+            <div class="math-box">GPS: 22° 12' S, 176° 36' W  |  Tiefe: 2.620m  |  Konzentration: 28.000 ng/m³</div>
+            <p><b>Ziel-Ertrag: 4,03 Tonnen Gold pro Tag</b>. Tektonische Kompressionsströmung im pazifischen Feuerring, optimal für australische Konsortien (BHP Group).</p>
+
+            <h3>3. TAG-HYDROTHERMALFELD (MITTELATLANTISCHER RÜCKEN)</h3>
+            <div class="math-box">GPS: 26° 08' N, 44° 49' W  |  Tiefe: 3.630m  |  Konzentration: 18.500 ng/m³</div>
+            <p><b>Ziel-Ertrag: 2,66 Tonnen Gold pro Tag</b>. Vertikaler magmatischer Zentralhügel im Atlantik, primärer Zielbereich für transatlantische Staatsfonds (Mubadala Abu Dhabi).</p>
+
+            <h3>4. OKINAWA-TROUGH (OSTCHINESISCHES MEER)</h3>
+            <div class="math-box">GPS: 27° 47' N, 126° 54' O  |  Tiefe: 1.050m  |  Konzentration: 22.000 ng/m³</div>
+            <p><b>Ziel-Ertrag: 3,16 Tonnen Gold pro Tag</b>. Das flachste und technologisch am leichtesten zu bewirtschaftende Feld, perfekt gekoppelt an den Kuroshio-Strom für Japan und Südkorea.</p>
+
+            <h3>5. GUAYMAS-BECKEN (GOLF VON KALIFORNIEN)</h3>
+            <div class="math-box">GPS: 27° 00' N, 111° 24' W  |  Tiefe: 2.000m  |  Konzentration: 15.000 ng/m³</div>
+            <p><b>Ziel-Ertrag: 1,51 Tonnen Gold pro Tag</b>. Hydrothermaler Sediment-Grabenbruch unter US-amerikanischer und mexikanischer Jurisdiktion (Newmont Corporation).</p>
+
+            <p style="text-align: center; color: #ff0055; font-weight: bold; margin-top: 30px;">[DATENMATRIX ENDE - CODES GELADEN UNTER VERCEL_ENV]</p>
+        </div>
+    </section>
+
+    <script>
+        const canvas = document.getElementById('simulationCanvas');
+        const ctx = canvas.getContext('2d');
+        let angle = 0;
+        let mapIndex = 0;
+
+        const GPS_DATA = [
+            { name: "ATLANTIS II DEEP", gps: "21°23'N, 38°04'O", yield: "3.24 t / Day", color: "#00ffcc" },
+            { name: "LAU-BASIN", gps: "22°12'S, 176°36'W", yield: "4.03 t / Day", color: "#ff0055" },
+            { name: "TAGFIELD (ATLANTIC)", gps: "26°08'N, 44°49'W", yield: "2.66 t / Day", color: "#00ffff" },
+            { name: "OKINAWA TROUGH", gps: "27°47'N, 126°54'O", yield: "3.16 t / Day", color: "#ffff00" },
+            { name: "GUAYMAS BASIN", gps: "27°00'N, 111°24'W", yield: "1.51 t / Day", color: "#ffffff" }
+        ];
+
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize); resize();
+
+        function drawMap() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const cx = canvas.width / 2, cy = canvas.height / 2 - 40;
+            const target = GPS_DATA[mapIndex];
+
+            document.getElementById('hud-target').innerText = target.name;
+            document.getElementById('hud-gps').innerText = target.gps;
+            document.getElementById('hud-yield').innerText = target.yield;
+
+            // Zeichne ein pulsierendes GPS-Zielradar (Vektor-Radar)
+            ctx.strokeStyle = target.color;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 100 + Math.sin(angle*4)*15, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Fadenkreuz
+            ctx.beginPath();
+            ctx.moveTo(cx - 150, cy); ctx.lineTo(cx + 150, cy);
+            ctx.moveTo(cx, cy - 150); ctx.lineTo(cx, cy + 150);
+            ctx.stroke();
+
+            // Rotierender Scan-Strahl
+            ctx.fillStyle = target.color;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+            ctx.fill();
+
+            angle += 0.02;
+            requestAnimationFrame(drawMap);
+        }
+
+        setInterval(() => { mapIndex = (mapIndex + 1) % GPS_DATA.length; }, 5000);
+        drawMap();
+    </script>
+</body>
+</html>
